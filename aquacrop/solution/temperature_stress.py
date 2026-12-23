@@ -58,12 +58,12 @@ def temperature_stress(
         Kst_PolH = 1
     elif Crop.PolHeatStress == 1:
         # Pollination affected by heat stress
-        if temp_max <= Crop.Tmax_lo:
+        if temp_max <= Crop.Tmax_up:
             Kst_PolH = 1
-        elif temp_max >= Crop.Tmax_up:
+        elif temp_max >= Crop.Tmax_lo:
             Kst_PolH = 0
         else:
-            Trel = (temp_max - Crop.Tmax_lo) / (Crop.Tmax_up - Crop.Tmax_lo)
+            Trel = (temp_max - Crop.Tmax_up) / (Crop.Tmax_lo - Crop.Tmax_up)
             Kst_PolH = (KsPol_up * KsPol_lo) / (
                 KsPol_lo + (KsPol_up - KsPol_lo) * np.exp(-Crop.fshape_b * (1 - Trel))
             )
