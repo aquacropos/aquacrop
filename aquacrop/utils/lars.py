@@ -48,7 +48,7 @@ def prepare_lars_weather(
         Rn = R_ns - R_nl
         u2 = wind_speed
 
-        eto = 0.408 * slope * Rn + (psyc * 900 * u2 * (e_s - e_a) / (tmean + 273)) / (
+        eto = (0.408 * slope * Rn + psyc * 900 * u2 * (e_s - e_a) / (tmean + 273)) / (
             slope + psyc * (1 + 0.34 * u2)
         )
         df["eto"] = eto
@@ -79,7 +79,7 @@ def prepare_lars_weather(
         Rn = R_ns - R_nl
         u2 = wind_speed
 
-        eto = 0.408 * slope * Rn + (psyc * 900 * u2 * (e_s - e_a) / (tmean + 273)) / (
+        eto = (0.408 * slope * Rn + psyc * 900 * u2 * (e_s - e_a) / (tmean + 273)) / (
             slope + psyc * (1 + 0.34 * u2)
         )
         df["eto"] = eto
